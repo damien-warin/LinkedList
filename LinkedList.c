@@ -100,8 +100,9 @@ void *LinkedList_remove_with_compare_func(struct LinkedList *self, int (*func)(v
 			self->cells = cell->next;
 		else
 			prev->next = cell->next;
-		if(self->last == self->cells)
+		if(self->last == cell)
 			self->last = cell->next;
+		ListCell_set_next(cell, NULL);
 		ListCell_free(cell);
 		self->count--;
 	}
@@ -127,8 +128,9 @@ void LinkedList_remove(struct LinkedList *self, void *value)
 			self->cells = cell->next;
 		else
 			prev->next = cell->next;
-		if(self->last == self->cells)
+		if(self->last == cell)
 			self->last = cell->next;
+		ListCell_set_next(cell, NULL);
 		ListCell_free(cell);
 		self->count--;
 	}
@@ -137,7 +139,7 @@ void LinkedList_remove(struct LinkedList *self, void *value)
 void LinkedList_append(struct LinkedList *self, void *value)
 {
 	struct ListCell *cell = ListCell_new(value);
-	if(self->cells != NULL)
+	if(self->last != NULL)
 		ListCell_set_next(self->last, cell);
 	else
 		self->cells = cell;
