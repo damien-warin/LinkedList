@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 2.8)
 #Déclaration du projet
-project(Strings)
+project(LinkedLists)
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
