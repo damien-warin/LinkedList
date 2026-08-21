@@ -40,6 +40,14 @@ void ListCell_set_next(struct ListCell *self, struct ListCell *nextcell)
 	self->next = nextcell;
 }
 
+struct LinkedList *LinkedList_new(void)
+{
+	struct LinkedList *self = malloc(sizeof(struct LinkedList));
+	if(self != NULL)
+		LinkedList_init(self);
+	return self;
+}
+
 void LinkedList_init(struct LinkedList *self)
 {
 	memset(self, 0, sizeof(struct LinkedList));
@@ -57,6 +65,12 @@ void LinkedList_empty(struct LinkedList *self)
 void LinkedList_finalize(struct LinkedList *self)
 {
 	LinkedList_empty(self);
+}
+
+void LinkedList_free(struct LinkedList *self)
+{
+	LinkedList_finalize(self);
+	free(self);
 }
 
 size_t LinkedList_get_count(struct LinkedList *self)
