@@ -22,6 +22,12 @@ struct LinkedList
 
 typedef struct LinkedList LinkedList;
 
+typedef struct LinkedListIterator
+{
+	LinkedList *list;
+	ListCell *current;
+}LinkedListIterator;
+
 #include <LinkedList.proto.h>
 
 #endif /* LINKEDLIST_H_ */

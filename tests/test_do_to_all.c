@@ -34,6 +34,18 @@ int main(int argc, char **argv)
     }
     LinkedList_do_to_all(&s, (void(*)(void*, void*))func, (void*)CHAR_DATA);
     LinkedList_do_to_all(&s, (void(*)(void*, void*))func2, NULL);
+
+    fprintf(stderr, "With Iterator\n");
+    LinkedListIterator ite;
+    LinkedListIterator_init(&ite, &s);
+    while(!LinkedListIterator_is_eol(&ite))
+    {
+    	LinkedListIterator_go_to_next(&ite);
+    	void *data = LinkedListIterator_get_current_value(&ite);
+    	if(data != NULL)
+    		func2((char*)data);
+    }
+
     LinkedList_finalize(&s);
     if(ret == 0)
         exit(EXIT_SUCCESS);

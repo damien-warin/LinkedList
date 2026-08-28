@@ -9,6 +9,7 @@
 #include "LinkedList.h"
 #include <malloc.h>
 #include <string.h>
+#include <stdbool.h>
 
 struct ListCell
 {
@@ -169,4 +170,43 @@ void LinkedList_prepend(struct LinkedList *self, void *value)
 	if(self->last == NULL)
 		self->last = cell;
 	self->count++;
+}
+
+void LinkedListIterator_init(LinkedListIterator *self, LinkedList *list)
+{
+	self->list = list;
+	self->current = NULL;
+}
+
+bool LinkedListIterator_is_eol(LinkedListIterator *self)
+{
+	if(self->list == NULL)
+		return true;
+	if(self->current == NULL && self->list->cells != NULL)
+		return false;
+	if(self->current == self->list->last)
+		return true;
+	return false;
+}
+
+void LinkedListIterator_go_to_next(LinkedListIterator *self)
+{
+	if(self->list == NULL)
+		return;
+	if(self->current == NULL)
+		self->current = self->list->cells;
+	else
+		self->current = self->current->next;
+}
+
+void *LinkedListIterator_get_current_value(LinkedListIterator *self)
+{
+	if(self->list == NULL || self->current == NULL)
+		return NULL;
+	return self->current->value;
+}
+
+void LinkedListIterator_finalize(LinkedListIterator *self)
+{
+
 }
