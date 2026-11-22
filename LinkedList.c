@@ -172,6 +172,16 @@ void LinkedList_prepend(struct LinkedList *self, void *value)
 	self->count++;
 }
 
+LinkedListIterator *LinkedListIterator_new(LinkedList *list)
+{
+	LinkedListIterator *self = malloc(sizeof(LinkedListIterator));
+	if(self != NULL)
+	{
+		LinkedListIterator_init(self, list);
+	}
+	return self;
+}
+
 void LinkedListIterator_init(LinkedListIterator *self, LinkedList *list)
 {
 	self->list = list;
@@ -209,4 +219,10 @@ void *LinkedListIterator_get_current_value(LinkedListIterator *self)
 void LinkedListIterator_finalize(LinkedListIterator *self)
 {
 
+}
+
+void LinkedListIterator_free(LinkedListIterator *self)
+{
+	LinkedListIterator_finalize(self);
+	free(self);
 }
