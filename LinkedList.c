@@ -1,10 +1,7 @@
 /*
- * LinkedList.c
- *
- *  Created on: 6 nov. 2020
- *      Author: damien
+ * Copyright (c) 2026 Damien Warin
+ * SPDX-License-Identifier: MIT
  */
-
 
 #include "LinkedList.h"
 #include <malloc.h>
