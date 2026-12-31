@@ -1,0 +1,22 @@
+/* /home/damien/dev/LinkedList/LinkedList.c */
+struct ListCell *ListCell_new(void *value);
+void ListCell_free(struct ListCell *self);
+void ListCell_set_next(struct ListCell *self, struct ListCell *nextcell);
+struct LinkedList *LinkedList_new(void);
+void LinkedList_init(struct LinkedList *self);
+void LinkedList_empty(struct LinkedList *self);
+void LinkedList_finalize(struct LinkedList *self);
+void LinkedList_free(struct LinkedList *self);
+size_t LinkedList_get_count(struct LinkedList *self);
+void LinkedList_do_to_all(struct LinkedList *self, void (*func)(void *, void *), void *arg);
+void *LinkedList_remove_with_compare_func(struct LinkedList *self, int (*func)(void *, void *), void *value);
+void LinkedList_remove(struct LinkedList *self, void *value);
+void LinkedList_append(struct LinkedList *self, void *value);
+void LinkedList_prepend(struct LinkedList *self, void *value);
+LinkedListIterator *LinkedListIterator_new(LinkedList *list);
+void LinkedListIterator_init(LinkedListIterator *self, LinkedList *list);
+_Bool LinkedListIterator_is_eol(LinkedListIterator *self);
+void LinkedListIterator_go_to_next(LinkedListIterator *self);
+void *LinkedListIterator_get_current_value(LinkedListIterator *self);
+void LinkedListIterator_finalize(LinkedListIterator *self);
+void LinkedListIterator_free(LinkedListIterator *self);
